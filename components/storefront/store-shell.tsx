@@ -8,7 +8,7 @@ export function StoreShell({ children }: { children: ReactNode }) {
   return (
     <CartProvider>
       <StoreHeader />
-      <main className="flex flex-col gap-12 pb-16">{children}</main>
+      <main className="flex flex-col gap-14 pb-20 md:gap-20 md:pb-24">{children}</main>
       <StoreFooter />
       <CartSheet />
     </CartProvider>

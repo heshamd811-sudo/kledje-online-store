@@ -11,9 +11,7 @@ export default async function StorePage() {
   return (
     <StoreShell>
       <Hero />
-      <div id="products" className="scroll-mt-20 px-4">
-        <ProductGrid products={products} />
-      </div>
+      <ProductGrid products={products} />
     </StoreShell>
   )
 }

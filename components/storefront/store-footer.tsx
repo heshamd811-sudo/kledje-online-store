@@ -1,30 +1,27 @@
 import Link from 'next/link'
 
 const footerLinkClassName =
-  'inline-flex min-h-11 items-center font-semibold text-foreground transition-colors hover:text-accent'
+  'inline-flex min-h-11 items-center text-sm font-semibold text-primary-foreground/80 transition-colors hover:text-primary-foreground'
 
 export function StoreFooter() {
   return (
-    <footer className="border-t border-border bg-muted/40 px-4 py-8">
-      <div className="mx-auto flex max-w-5xl flex-col gap-6 md:flex-row md:items-center md:justify-between">
-        <div className="flex flex-col gap-1">
-          <p className="text-lg font-bold">kledje</p>
-          <p className="text-sm text-pretty text-muted-foreground">
-            منتجات العناية والجمال من البراندات المختارة.
+    <footer id="about" className="bg-foreground px-4 py-10 text-background md:py-14">
+      <div className="mx-auto flex max-w-7xl flex-col gap-8 md:flex-row md:items-end md:justify-between">
+        <div className="flex max-w-md flex-col gap-3">
+          <p className="text-2xl font-bold tracking-tight">kledje</p>
+          <p className="text-sm leading-relaxed text-background/75">
+            مساحة تجمع اختيارات العناية والجمال اللي تضيف لمسة لطيفة ليومك.
           </p>
         </div>
-        <nav aria-label="روابط المتجر" className="flex flex-wrap items-center gap-x-6 gap-y-2 text-sm">
-          <Link href="/#products" className={footerLinkClassName}>
-            المنتجات
-          </Link>
-          <Link href="/admin" className={footerLinkClassName}>
-            لوحة التحكم
-          </Link>
+        <nav aria-label="روابط المتجر" className="flex flex-wrap items-center gap-x-7 gap-y-2">
+          <Link href="/#products" className={footerLinkClassName}>تسوّقي</Link>
+          <Link href="/admin" className={footerLinkClassName}>لوحة التحكم</Link>
         </nav>
       </div>
-      <p className="mt-6 text-center text-xs text-muted-foreground">
-        كليدج {new Date().getFullYear()}
-      </p>
+      <div className="mx-auto mt-8 flex max-w-7xl flex-col gap-2 border-t border-background/20 pt-5 text-xs text-background/65 sm:flex-row sm:items-center sm:justify-between">
+        <p>© كليدج {new Date().getFullYear()}</p>
+        <p>الجمال مش مجرد مظهر</p>
+      </div>
     </footer>
   )
 }

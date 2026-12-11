@@ -21,12 +21,12 @@ export function ProductCard({ product }: { product: StorefrontProduct }) {
         : 'أضيفي للسلة'
 
   return (
-    <article className="group flex h-full flex-col overflow-hidden rounded-3xl border border-border/80 bg-card transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-foreground/5">
+    <article className="group flex h-full flex-col overflow-hidden rounded-[1.5rem] border border-border bg-card transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-foreground/5">
       <Link
         href={detailHref}
         tabIndex={-1}
         aria-hidden="true"
-        className="relative block aspect-square bg-muted"
+        className="relative block aspect-[4/4.5] overflow-hidden bg-muted"
       >
         {product.imageUrl ? (
           <img
