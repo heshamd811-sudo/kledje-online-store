@@ -20,22 +20,26 @@ export function ProductGrid({ products }: { products: StorefrontProduct[] }) {
 
   return (
     <section id="products" aria-labelledby="products-heading" className="mx-auto flex w-full max-w-7xl scroll-mt-24 flex-col gap-7 px-4 md:px-8 md:gap-9">
-      <div className="flex flex-col gap-3 border-t border-border pt-7 sm:flex-row sm:items-end sm:justify-between md:pt-10">
-        <div className="flex flex-col gap-2">
-          <p className="text-xs font-bold tracking-[0.18em] text-primary">اختاري روتينك</p>
-          <h2 id="products-heading" className="text-3xl font-bold tracking-tight md:text-4xl">منتجات نحبّها لكِ</h2>
-          <p className="text-sm text-muted-foreground">تفاصيل صغيرة تصنع فرقًا كبيرًا في عنايتك.</p>
+      <div className="flex flex-col gap-4 border-t border-border pt-8 sm:flex-row sm:items-end sm:justify-between md:pt-12">
+        <div className="flex flex-col gap-2.5">
+          <p className="text-xs font-bold tracking-[0.18em] text-primary">عنايتكِ، على طريقتكِ</p>
+          <h2 id="products-heading" className="text-balance text-3xl font-black tracking-tight md:text-5xl">اكتشفي اختيارات كليدج</h2>
+          <p className="max-w-xl text-pretty leading-relaxed text-muted-foreground">منتجات مختارة لتضيف لمسة عناية إلى روتينكِ اليومي.</p>
         </div>
-        {products.length > 0 && <p className="text-sm text-muted-foreground">{products.length} منتجات</p>}
+        {products.length > 0 && <p className="text-sm font-semibold text-muted-foreground">{products.length} منتجات</p>}
       </div>
 
       {products.length === 0 ? (
-        <div className="flex min-h-56 flex-col items-center justify-center gap-3 rounded-3xl border border-border bg-muted/60 px-6 py-12 text-center">
-          <span className="text-xs font-bold tracking-[0.18em] text-primary">قريبًا في كليدج</span>
-          <h3 className="text-xl font-bold">نحضّر لكِ اختيارات جميلة</h3>
-          <p className="max-w-md text-sm leading-relaxed text-muted-foreground">
-            مجموعة منتجات العناية والجمال قيد التجهيز. عودي قريبًا لاكتشاف جديدنا.
-          </p>
+        <div className="flex min-h-72 flex-col items-center justify-center gap-4 rounded-[2rem] border border-border bg-card px-6 py-14 text-center">
+          <span className="grid size-14 place-items-center rounded-full bg-accent text-primary" aria-hidden="true">
+            <span className="text-2xl">k</span>
+          </span>
+          <div className="flex max-w-lg flex-col gap-2">
+            <h3 className="text-xl font-black sm:text-2xl">نحضّر لكِ تجربة عناية أجمل</h3>
+            <p className="text-pretty leading-relaxed text-muted-foreground">
+              نعمل على تجهيز مجموعة كليدج. ستظهر المنتجات هنا فور توفرها.
+            </p>
+          </div>
         </div>
       ) : (
         <>

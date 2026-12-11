@@ -1,45 +1,44 @@
 import Image from 'next/image'
-import { ArrowLeft } from 'lucide-react'
+import { ArrowLeft, Sparkles } from 'lucide-react'
 import { primaryButtonClassName } from '@/lib/ui-classes'
 
 export function Hero() {
   return (
-    <section className="mx-auto flex w-full max-w-7xl animate-fade-up flex-col gap-6 px-4 pt-6 md:gap-8 md:px-8 md:pt-10">
-      <div className="relative aspect-[1242/380] w-full overflow-hidden rounded-2xl border border-border bg-card p-1.5">
+    <section className="mx-auto w-full max-w-[1440px] px-3 pt-3 sm:px-5 md:px-8 md:pt-6">
+      <div className="relative isolate min-h-[500px] overflow-hidden rounded-[2rem] bg-primary sm:min-h-[580px] md:min-h-[650px]">
         <Image
-          src="/images/kledje-cover-uploaded.jpeg"
-          alt="غلاف كليدج الأزرق بشعار KLEDJE وعبارة الجمال مش مجرد مظهر، دي تجربة ذكية مستنياكي تعيشيها"
+          src="/images/beauty-editorial-v2.png"
+          alt="منتجات عناية بالبشرة بتصميم كليدج العصري"
           fill
           priority
-          sizes="(min-width: 1280px) 1216px, calc(100vw - 2rem)"
-          className="rounded-xl object-cover"
+          sizes="100vw"
+          className="-z-10 object-cover object-center"
         />
-      </div>
-
-      <div className="flex flex-col items-start gap-5 sm:flex-row sm:items-end sm:justify-between">
-        <div className="flex max-w-2xl flex-col gap-3">
-          <p className="text-sm font-bold text-primary">KLEDJE BEAUTY / عناية يومية</p>
-          <h1 className="text-balance text-4xl leading-tight font-black tracking-tight sm:text-5xl">
-            جمالكِ، بطريقتكِ
-          </h1>
-          <p className="max-w-xl text-pretty leading-relaxed text-muted-foreground">
-            اختاري منتجات العناية والجمال المناسبة ليومكِ واطلبيها كضيفة، دون إنشاء حساب.
-          </p>
+        <div className="absolute inset-0 -z-10 bg-gradient-to-l from-primary/95 via-primary/70 to-primary/5" />
+        <div className="flex min-h-[500px] flex-col justify-center gap-8 px-6 py-12 text-primary-foreground sm:min-h-[580px] sm:px-12 md:min-h-[650px] md:px-20">
+          <div className="flex w-fit items-center gap-2 rounded-full border border-primary-foreground/30 bg-primary-foreground/10 px-4 py-2 text-sm font-semibold backdrop-blur-sm">
+            <Sparkles aria-hidden="true" className="size-4" />
+            عناية مختارة بعناية
+          </div>
+          <div className="flex max-w-2xl flex-col gap-5">
+            <p className="text-sm font-bold tracking-[0.22em]">KLEDJE BEAUTY</p>
+            <h1 className="text-balance text-5xl leading-[1.16] font-black sm:text-6xl md:text-7xl">
+              جمالكِ يبدأ<br />من عنايتكِ
+            </h1>
+            <p className="max-w-lg text-pretty text-base leading-relaxed text-primary-foreground/85 sm:text-lg">
+              اكتشفي اختيارات يومية تمنح بشرتكِ الاهتمام الذي تستحقه، واطلبيها بسهولة حتى بابكِ.
+            </p>
+          </div>
+          <div className="flex flex-col items-start gap-4 sm:flex-row sm:items-center">
+            <a href="#products" className={`${primaryButtonClassName} group min-h-13 gap-3 rounded-full bg-background px-7 text-foreground hover:bg-background/90`}>
+              تسوّقي المجموعة
+              <ArrowLeft aria-hidden="true" className="transition-transform group-hover:-translate-x-1" />
+            </a>
+            <span className="text-sm font-semibold text-primary-foreground/85">الدفع عند الاستلام · بدون إنشاء حساب</span>
+          </div>
         </div>
-        <div className="flex flex-col items-start gap-3 sm:items-end">
-          <a
-            href="#products"
-            className={`${primaryButtonClassName} group min-h-12 gap-3 rounded-xl px-6`}
-          >
-            اكتشفي المنتجات
-            <ArrowLeft
-              aria-hidden="true"
-              className="transition-transform group-hover:-translate-x-1"
-            />
-          </a>
-          <span className="text-sm font-medium text-muted-foreground">
-            الدفع عند الاستلام فقط
-          </span>
+        <div className="absolute bottom-5 start-6 hidden rounded-full border border-primary-foreground/30 bg-primary-foreground/10 px-4 py-2 text-xs font-semibold text-primary-foreground backdrop-blur-sm sm:block md:bottom-8 md:start-8">
+          عناية يومية، بإحساس مختلف
         </div>
       </div>
     </section>
