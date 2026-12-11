@@ -56,21 +56,21 @@
 
 :root {
   color-scheme: light;
-  --background: #ffffff;
-  --foreground: #0b1b33;
+  --background: #faf8f7;
+  --foreground: #292526;
   --card: #ffffff;
-  --card-foreground: #0b1b33;
-  --primary: #2f3fb8;
+  --card-foreground: #292526;
+  --primary: #804653;
   --primary-foreground: #ffffff;
-  --accent: #0e7490;
+  --accent: #804653;
   --accent-foreground: #ffffff;
-  --muted: #f2f5fa;
-  --muted-foreground: #5a6a84;
-  --border: #e2e8f1;
-  --input: #f7f9fc;
-  --ring: #2f3fb8;
-  --destructive: #c81e3a;
-  --logo-surface: #f2f5fa;
+  --muted: #f0e9e8;
+  --muted-foreground: #71686a;
+  --border: #e8dddc;
+  --input: #faf8f7;
+  --ring: #804653;
+  --destructive: #804653;
+  --logo-surface: #f0e9e8;
 }
 
 @layer base {

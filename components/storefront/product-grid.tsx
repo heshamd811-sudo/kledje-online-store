@@ -28,7 +28,7 @@ export function ProductGrid({ products }: { products: StorefrontProduct[] }) {
   }
 
   return (
-    <section aria-labelledby="products-heading" className="flex flex-col gap-5">
+    <section aria-labelledby="products-heading" className="mx-auto flex w-full max-w-7xl flex-col gap-6 px-4 md:px-8">
       <h2 id="products-heading" className="text-2xl font-bold">المنتجات</h2>
 
       <div

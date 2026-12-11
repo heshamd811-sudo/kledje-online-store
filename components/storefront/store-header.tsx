@@ -9,7 +9,7 @@ export function StoreHeader() {
   const { itemCount, openCart } = useCart()
 
   return (
-    <header className="sticky top-0 z-30 flex items-center justify-between gap-3 border-b border-border bg-background/95 px-4 py-3 backdrop-blur">
+    <header className="sticky top-0 z-30 flex items-center justify-between gap-3 border-b border-border/70 bg-background/90 px-4 py-3 backdrop-blur-xl md:px-8">
       <Link href="/" className="flex items-center gap-3 rounded-xl" aria-label="كليدج، الصفحة الرئيسية">
         <span className="grid size-11 place-items-center rounded-xl bg-logo-surface p-1.5">
           <Image

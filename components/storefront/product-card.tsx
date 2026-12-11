@@ -21,7 +21,7 @@ export function ProductCard({ product }: { product: StorefrontProduct }) {
         : 'أضيفي للسلة'
 
   return (
-    <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-card shadow-sm transition-shadow duration-300 hover:shadow-lg">
+    <article className="group flex h-full flex-col overflow-hidden rounded-3xl border border-border/80 bg-card transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-foreground/5">
       <Link
         href={detailHref}
         tabIndex={-1}
