@@ -92,6 +92,7 @@ export async function placeOrderAction(input: unknown): Promise<PlaceOrderResult
           customerPhone,
           customerAddress,
           notes,
+          paymentMethod: 'cash_on_delivery',
           totalCents,
         })
         .returning({ id: orders.id })

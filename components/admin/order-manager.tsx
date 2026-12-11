@@ -81,6 +81,10 @@ function OrderCard({ order }: { order: OrderWithItems }) {
           <dt className="text-muted-foreground">العنوان</dt>
           <dd className="text-pretty">{order.customerAddress}</dd>
         </div>
+        <div className="flex flex-col gap-1">
+          <dt className="text-muted-foreground">طريقة الدفع</dt>
+          <dd className="font-semibold">الدفع عند الاستلام</dd>
+        </div>
         {order.notes && (
           <div className="flex flex-col gap-1 sm:col-span-2">
             <dt className="text-muted-foreground">ملاحظات</dt>

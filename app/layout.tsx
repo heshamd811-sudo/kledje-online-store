@@ -10,14 +10,14 @@ const cairo = Cairo({
 })
 
 export const metadata: Metadata = {
-  title: 'كليدج | الجمال مش مجرد مظهر',
+  title: 'كليدج | عناية وجمال بطريقتكِ',
   description:
-    'متجر كليدج: منتجات الجمال والعناية من البراندات المختارة، واطلبي من موبايلك بسهولة.',
+    'اكتشفي منتجات العناية والجمال المختارة من كليدج. تسوّقي بسهولة كضيفة، والدفع عند الاستلام.',
 }
 
 export const viewport: Viewport = {
   colorScheme: 'light',
-  themeColor: '#ffffff',
+  themeColor: '#f6f8fc',
 }
 
 export default function RootLayout({
