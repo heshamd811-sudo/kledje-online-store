@@ -5,4 +5,8 @@ minimumReleaseAgeExclude:
   - next
 
 allowBuilds:
-  esbuild: set this to true or false
+  esbuild: true
+
+overrides:
+  esbuild@<=0.24.2: ^0.25.0
+  zod@<4.6.6: ^4.6.6
