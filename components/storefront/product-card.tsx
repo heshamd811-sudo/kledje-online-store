@@ -21,7 +21,7 @@ export function ProductCard({ product }: { product: StorefrontProduct }) {
         : 'أضيفي للسلة'
 
   return (
-    <article className="group flex h-full flex-col overflow-hidden rounded-[1.5rem] border border-border bg-card transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-foreground/5">
+    <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-card transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-foreground/5">
       <Link
         href={detailHref}
         tabIndex={-1}
@@ -48,7 +48,7 @@ export function ProductCard({ product }: { product: StorefrontProduct }) {
       </Link>
 
       <div className="flex flex-1 flex-col gap-2 p-3">
-        <p className="text-xs font-semibold text-accent">{product.category}</p>
+        <p className="text-xs font-semibold text-primary">{product.category}</p>
         <h3 className="line-clamp-2 text-base leading-snug font-bold text-pretty">
           <Link href={detailHref} className="transition-colors hover:text-accent">
             {product.name}

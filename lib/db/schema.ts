@@ -105,6 +105,7 @@ export const orders = pgTable(
     customerPhone: text('customerPhone').notNull(),
     customerAddress: text('customerAddress').notNull(),
     notes: text('notes').notNull().default(''),
+    paymentMethod: text('paymentMethod').notNull().default('cash_on_delivery'),
     status: text('status').notNull().default('new'),
     totalCents: integer('totalCents').notNull(),
     createdAt: timestamp('createdAt').notNull().defaultNow(),

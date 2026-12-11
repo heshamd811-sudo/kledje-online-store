@@ -11,7 +11,7 @@ export function StoreHeader() {
   return (
     <header className="sticky top-0 z-30 border-b border-border bg-background/95 backdrop-blur-xl">
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3 md:px-8">
-        <Link href="/" className="flex items-center gap-2.5 rounded-xl" aria-label="كليدج، الصفحة الرئيسية">
+        <Link href="/" className="flex items-center gap-2.5 rounded-md" aria-label="كليدج، الصفحة الرئيسية">
           <span className="grid size-10 place-items-center overflow-hidden rounded-full bg-logo-surface p-1">
             <Image src="/images/kledje-logo.jpeg" alt="" width={40} height={40} className="size-full object-contain" />
           </span>

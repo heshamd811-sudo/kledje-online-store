@@ -56,21 +56,21 @@
 
 :root {
   color-scheme: light;
-  --background: #ffffff;
-  --foreground: #151622;
+  --background: #f6f8fc;
+  --foreground: #18283f;
   --card: #ffffff;
-  --card-foreground: #151622;
-  --primary: #384bff;
+  --card-foreground: #18283f;
+  --primary: #344fca;
   --primary-foreground: #ffffff;
-  --accent: #384bff;
-  --accent-foreground: #ffffff;
-  --muted: #f1f3fa;
-  --muted-foreground: #51566a;
-  --border: #f1f3fa;
+  --accent: #dce5f4;
+  --accent-foreground: #18283f;
+  --muted: #dce5f4;
+  --muted-foreground: color-mix(in srgb, var(--foreground) 68%, transparent);
+  --border: color-mix(in srgb, var(--foreground) 9%, transparent);
   --input: #ffffff;
-  --ring: #384bff;
-  --destructive: #384bff;
-  --logo-surface: #f1f3fa;
+  --ring: #344fca;
+  --destructive: #344fca;
+  --logo-surface: #dce5f4;
 }
 
 @layer base {

@@ -1,6 +1,7 @@
 import { and, asc, desc, eq, inArray } from 'drizzle-orm'
 import { db } from '@/lib/db'
 import { orderItems, orders, products, user } from '@/lib/db/schema'
+import { requireAdmin } from '@/lib/session'
 
 export function getActiveProducts() {
   return db
@@ -29,6 +30,8 @@ export async function getActiveProductById(id: number) {
 }
 
 export async function getAdminDashboardData() {
+  await requireAdmin()
+
   const [productRows, orderRows, adminRows] = await Promise.all([
     db.select().from(products).orderBy(desc(products.createdAt)),
     db.select().from(orders).orderBy(desc(orders.createdAt)).limit(100),

@@ -110,6 +110,7 @@ export function CartSheet() {
               <p>
                 الإجمالي: <span className="font-bold">{formatPrice(confirmation.totalCents)}</span>
               </p>
+              <p className="text-sm text-muted-foreground">طريقة الدفع: الدفع عند الاستلام</p>
             </div>
           )}
 
@@ -178,6 +179,9 @@ export function CartSheet() {
 
               <form onSubmit={handleSubmit} className="flex flex-col gap-4">
                 <h3 className="text-lg font-bold">بيانات التوصيل</h3>
+                <p className="text-sm leading-relaxed text-muted-foreground">
+                  اطلبي كضيفة بدون إنشاء حساب. الدفع عند الاستلام فقط.
+                </p>
 
                 <div className="flex flex-col gap-2">
                   <label htmlFor="customerName" className={labelClassName}>
