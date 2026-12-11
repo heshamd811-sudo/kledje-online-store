@@ -69,6 +69,13 @@ export const verification = pgTable('verification', {
   updatedAt: timestamp('updatedAt').defaultNow(),
 })
 
+export const adminSetup = pgTable('adminSetup', {
+  id: integer('id').primaryKey().default(1),
+  attemptCount: integer('attemptCount').notNull().default(0),
+  windowStartedAt: timestamp('windowStartedAt').notNull().defaultNow(),
+  blockedUntil: timestamp('blockedUntil'),
+})
+
 // Store tables. Money is stored in piasters (cents) as integers.
 export const products = pgTable(
   'products',

@@ -1,17 +1,5 @@
 import { betterAuth } from 'better-auth'
-import { count, eq } from 'drizzle-orm'
-import { db, pool } from '@/lib/db'
-import { user } from '@/lib/db/schema'
-
-// The first account created on an empty store becomes the admin. Every later
-// account is a customer; admins are granted only by an existing admin.
-async function resolveNewUserRole() {
-  const [{ adminCount }] = await db
-    .select({ adminCount: count() })
-    .from(user)
-    .where(eq(user.role, 'admin'))
-  return adminCount === 0 ? 'admin' : 'customer'
-}
+import { pool } from '@/lib/db'
 
 export const auth = betterAuth({
   database: pool,
@@ -33,15 +21,6 @@ export const auth = betterAuth({
         type: 'string',
         defaultValue: 'customer',
         input: false,
-      },
-    },
-  },
-  databaseHooks: {
-    user: {
-      create: {
-        before: async (newUser) => ({
-          data: { ...newUser, role: await resolveNewUserRole() },
-        }),
       },
     },
   },

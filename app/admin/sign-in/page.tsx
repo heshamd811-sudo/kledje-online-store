@@ -2,7 +2,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { redirect } from 'next/navigation'
 import { AuthForm } from '@/components/auth-form'
-import { getAdminUser } from '@/lib/session'
+import { getCurrentUser } from '@/lib/session'
 
 export const dynamic = 'force-dynamic'
 
@@ -11,10 +11,12 @@ export default async function AdminSignInPage({
 }: {
   searchParams: Promise<{ mode?: string }>
 }) {
-  if (await getAdminUser()) redirect('/admin')
+  const currentUser = await getCurrentUser()
+  if (currentUser?.role === 'admin') redirect('/admin')
 
   const { mode } = await searchParams
   const isSignUp = mode === 'sign-up'
+  const isBootstrap = Boolean(currentUser)
 
   return (
     <main className="mx-auto flex min-h-dvh w-full max-w-sm flex-col justify-center gap-8 px-5 py-10">
@@ -29,21 +31,29 @@ export default async function AdminSignInPage({
           />
         </span>
         <h1 className="text-2xl font-bold">
-          {isSignUp ? 'إنشاء حساب' : 'دخول لوحة التحكم'}
+          {isBootstrap
+            ? 'تهيئة حساب المسؤول'
+            : isSignUp
+              ? 'إنشاء حساب'
+              : 'دخول لوحة التحكم'}
         </h1>
       </div>
 
-      <AuthForm mode={isSignUp ? 'sign-up' : 'sign-in'} />
+      <AuthForm
+        mode={isBootstrap ? 'bootstrap' : isSignUp ? 'sign-up' : 'sign-in'}
+      />
 
-      <p className="text-center text-sm text-muted-foreground">
-        {isSignUp ? 'عندك حساب؟ ' : 'مش عندك حساب؟ '}
-        <Link
-          href={isSignUp ? '/admin/sign-in' : '/admin/sign-in?mode=sign-up'}
-          className="inline-flex min-h-11 items-center font-bold text-accent underline-offset-4 hover:underline"
-        >
-          {isSignUp ? 'سجلي دخولك' : 'أنشئي حساباً'}
-        </Link>
-      </p>
+      {!currentUser && (
+        <p className="text-center text-sm text-muted-foreground">
+          {isSignUp ? 'عندك حساب؟ ' : 'مش عندك حساب؟ '}
+          <Link
+            href={isSignUp ? '/admin/sign-in' : '/admin/sign-in?mode=sign-up'}
+            className="inline-flex min-h-11 items-center font-bold text-accent underline-offset-4 hover:underline"
+          >
+            {isSignUp ? 'سجلي دخولك' : 'أنشئي حساباً'}
+          </Link>
+        </p>
+      )}
     </main>
   )
 }
